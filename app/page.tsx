@@ -9,8 +9,10 @@ import { mockBounties, mockUsers } from '@/lib/mock-data';
 import { useMiniKit } from '@coinbase/onchainkit/minikit';
 import { MapPin, TrendingUp, Users, Package } from 'lucide-react';
 
+type TabType = 'bounties' | 'map' | 'profile' | 'create';
+
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState('bounties');
+  const [activeTab, setActiveTab] = useState<TabType>('bounties');
   const [bounties, setBounties] = useState(mockBounties);
   const [users] = useState(mockUsers);
   const { setFrameReady } = useMiniKit();
