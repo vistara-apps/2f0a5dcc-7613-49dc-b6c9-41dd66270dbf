@@ -5,10 +5,12 @@ import { Package, MapPin, User, Plus } from 'lucide-react';
 import { ConnectWallet, Wallet } from '@coinbase/onchainkit/wallet';
 import { Name } from '@coinbase/onchainkit/identity';
 
+type TabType = 'bounties' | 'map' | 'profile' | 'create';
+
 interface AppShellProps {
   children: ReactNode;
-  activeTab?: 'bounties' | 'map' | 'profile' | 'create';
-  onTabChange?: (tab: string) => void;
+  activeTab?: TabType;
+  onTabChange?: (tab: TabType) => void;
 }
 
 export function AppShell({ children, activeTab = 'bounties', onTabChange }: AppShellProps) {
@@ -57,7 +59,7 @@ export function AppShell({ children, activeTab = 'bounties', onTabChange }: AppS
             return (
               <button
                 key={tab.id}
-                onClick={() => onTabChange?.(tab.id)}
+                onClick={() => onTabChange?.(tab.id as TabType)}
                 className={`flex flex-col items-center space-y-1 px-4 py-2 rounded-lg transition-all duration-200 ${
                   isActive
                     ? 'bg-blue-500 bg-opacity-20 text-blue-300'
